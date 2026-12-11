@@ -1,3 +1,10 @@
+# 1.2.7.10
+
+- Upgrade pinned Codex CLI and matching code-mode host to 0.175.0.
+- Add GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Terra and GPT-6 Luna to the model selector; default to GPT-6.2 Sol for new configurations.
+- Retain older configuration choices for compatibility with existing installations; actual availability depends on the account and model retirement. Existing users can select a new model and restart the add-on.
+- Preserve the 1.2.7.9 mobile answer reader, authentication and permissions.
+
 # 1.2.7.9
 
 - Added a mobile-friendly completed-answer reader with system font, natural scrolling, and safe basic Markdown formatting.
