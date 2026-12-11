@@ -1,3 +1,10 @@
+# 1.2.7.9
+
+- Added a mobile-friendly completed-answer reader with system font, natural scrolling, and safe basic Markdown formatting.
+- Automatically displays successful completed replies when possible; the terminal stays visible while Codex is working or requires interaction. Switch back with Terminal at any time.
+- Reads only the uniquely identifiable live Codex rollout. If unavailable, the original terminal remains available.
+- No model, authentication, command approval, session persistence, or Home Assistant permission changes.
+
 # Changelog
 
 All notable changes to HA Codex are documented here.

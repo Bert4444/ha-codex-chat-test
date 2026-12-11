@@ -54,6 +54,7 @@ RUN set -eux; \
       grep \
       gzip \
       jq \
+      nginx \
       python3 \
       py3-yaml \
       ripgrep \
@@ -109,6 +110,8 @@ COPY ha-codex-ha /usr/local/bin/ha-codex-ha
 COPY tmux.conf /etc/ha-codex-tmux.conf
 COPY composer.css composer-bridge.js composer.js /usr/local/share/ha-codex/
 COPY inject_composer.py /usr/local/bin/ha-codex-inject-composer.py
+COPY answer_reader.py /usr/local/share/ha-codex/answer_reader.py
+COPY ingress-nginx.conf /etc/ha-codex-nginx.conf
 
 RUN chmod 0755 \
       /run.sh \

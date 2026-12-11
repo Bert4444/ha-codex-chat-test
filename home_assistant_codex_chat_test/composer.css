@@ -163,3 +163,36 @@ body.ha-codex-composer-collapsed #ha-codex-composer .ha-codex-composer-hint { di
     touch-action: none;
   }
 }
+
+
+/* Read-only answer view: native phone scrolling, independent of xterm. */
+#ha-codex-reader[hidden] { display: none !important; }
+#ha-codex-reader {
+  position: fixed; z-index: 1100; inset: 0 0 var(--ha-codex-composer-h) 0;
+  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  background: #191b20; color: #f1f3f6;
+  font: 16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  box-sizing: border-box;
+}
+.ha-codex-transcript { max-width: 760px; padding: 20px 18px 32px; margin: 0 auto; box-sizing: border-box; }
+.ha-codex-answer { overflow-wrap: anywhere; margin-bottom: 24px; }
+.ha-codex-answer.user {
+  white-space: pre-wrap; background: #30353e; border-radius: 18px;
+  padding: 10px 15px; width: fit-content; max-width: 86%; margin-left: auto;
+}
+.ha-codex-answer.assistant { padding: 0 2px 4px; }
+.ha-codex-answer p { margin: 0 0 0.85em; white-space: pre-wrap; }
+.ha-codex-answer h2 { font-size: 1.15em; line-height: 1.35; margin: 1.15em 0 .5em; }
+.ha-codex-answer h3 { font-size: 1.05em; line-height: 1.4; margin: 1em 0 .4em; }
+.ha-codex-answer ul, .ha-codex-answer ol { padding-left: 1.4em; margin: .4em 0 .85em; }
+.ha-codex-answer li { margin-bottom: .25em; }
+.ha-codex-answer pre { overflow-x: auto; white-space: pre; background: #111318; padding: 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; touch-action: pan-x pan-y; }
+.ha-codex-answer code { font-family: ui-monospace,Consolas,monospace; }
+.ha-codex-answer :not(pre) > code { background: #30353e; border-radius: 4px; padding: 1px 3px; font-size: .9em; }
+#ha-codex-composer button:disabled:not(.ha-codex-send) { opacity: .45; cursor: not-allowed; }
+@media (max-width: 600px) {
+  .ha-codex-transcript { padding: 16px 14px 24px; }
+  #ha-codex-composer .ha-codex-composer-top { flex-wrap: wrap; }
+  #ha-codex-composer .ha-codex-composer-toolbar { gap: 2px; }
+}

@@ -104,13 +104,24 @@ if [ "${FILE_TRANSFER}" = "true" ]; then
   )
 fi
 
-exec /usr/local/bin/ttyd \
+/usr/local/bin/ttyd \
   --writable \
-  --port 7681 \
+  --interface 127.0.0.1 \
+  --port 7682 \
   --terminal-type xterm-256color \
   --client-option "fontSize=${FONT_SIZE}" \
   --client-option "scrollback=${SCROLLBACK}" \
   --client-option "theme=${THEME}" \
   "${TTYD_TRANSFER_ARGS[@]}" \
   "${TTYD_INDEX_ARGS[@]}" \
-  bash -lc "${COMMAND}"
+  bash -lc "${COMMAND}" &
+TTYD_PID=$!
+python3 /usr/local/share/ha-codex/answer_reader.py &
+READER_PID=$!
+nginx -c /etc/ha-codex-nginx.conf -g "daemon off;" &
+PROXY_PID=$!
+cleanup() { kill "${TTYD_PID}" "${READER_PID}" "${PROXY_PID}" 2>/dev/null || true; }
+trap cleanup EXIT
+trap "exit 143" TERM
+trap "exit 130" INT
+wait -n "${TTYD_PID}" "${PROXY_PID}"
